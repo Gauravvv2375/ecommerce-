@@ -1,13 +1,28 @@
-import { isValid, useState } from "react"
+import { isValid, useEffect, useState } from "react"
+import { useNavigate, useSearchParams } from "react-router-dom"
+import Products from "./products"
+
 
 
 const Login = () => {
     let username = " "
     let password = " "
+    
+
+    const navigate = useNavigate();
+
+    const [params] = useSearchParams();
+    console.log(params.get('message'))
+
+    useEffect (() => {
+        if(params.get('message'))
+        setMessage(params.get('message'))}, [params.get('message')])
+
 
     const handleFormSubmission = (e) => {
         if(username == 'admin' && password == 'admin'){
             setMessage('Login Success')
+            navigate('/Products')
             console.log(message)
         }
         else{
